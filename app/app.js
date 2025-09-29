@@ -3,7 +3,10 @@ Ext.application({
 
     requires: [
         'MyApp.view.login.LoginForm',
-        'MyApp.view.login.LoginFormController'
+        'MyApp.view.login.LoginFormController',
+        'MyApp.view.main.Main',
+        'MyApp.view.main.MainController',
+        'MyApp.store.ProductsStore'
     ],
 
     launch: function() {

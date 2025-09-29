@@ -3,12 +3,11 @@ Ext.define('MyApp.Application', {
 
     name: 'MyApp',
 
-    stores: [
-        // TODO: add global / shared stores here
-    ],
+    // Убираем models, так как используем fields в store
+    stores: ['ProductsStore'],
 
     launch: function () {
-        
+        console.log('Application launched');
     },
 
     onAppUpdate: function () {

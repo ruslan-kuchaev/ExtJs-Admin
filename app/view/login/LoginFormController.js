@@ -7,13 +7,21 @@ Ext.define('MyApp.view.login.LoginFormController', {
         var values = form.getValues();
         var errorCmp = this.lookupReference('errorMsg');
 
-        if (values.login === 'admin' && values.password === 'padmin') {
+        if (values.login === 'a' && values.password === 'a') {
            
             if (errorCmp && !errorCmp.isHidden()) {
                 errorCmp.hide();
             }
             
-            form.hide();
+            
+            var viewport = Ext.ComponentQuery.query('viewport')[0];
+            if (viewport) {
+                viewport.removeAll(true);
+                viewport.add({ xtype: 'mainview' });
+            } else {
+                form.up('container').add({ xtype: 'mainview' });
+                form.destroy();
+            }
         } else {
             
             if (errorCmp) {
